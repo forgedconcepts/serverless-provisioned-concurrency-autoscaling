@@ -12,7 +12,12 @@ import {
   CustomMetricConfig,
 } from './@types'
 import { schema } from './schema/schema';
-import { log } from '@serverless/utils/log';
+
+const PLUGIN_NAME = 'serverless-provisioned-concurrency-autoscaling';
+
+const log = {
+  info: (message: string) => console.log(`${PLUGIN_NAME}: ${message}`),
+};
 
 const text = {
   CLI_DONE: 'Added Provisioned Concurrency Auto Scaling to CloudFormation!',
